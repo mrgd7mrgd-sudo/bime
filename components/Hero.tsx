@@ -14,7 +14,7 @@ const partners = [
 ];
 
 // Duplicate the array to create a seamless loop
-const marqueePartners = [...partners, ...partners];
+const marqueePartners = [...partners, ...partners, ...partners];
 
 export const Hero: React.FC = () => {
   return (
@@ -90,41 +90,49 @@ export const Hero: React.FC = () => {
 
       </div>
       
-      {/* Logos Strip - Glassy Effect */}
-      <div className="mt-24 py-10 overflow-hidden relative z-20">
-        {/* Glass Container Background */}
-        <div className="absolute inset-0 bg-white/30 backdrop-blur-xl border-y border-white/50 shadow-[0_8px_32px_0_rgba(31,38,135,0.05)]"></div>
+      {/* Logos Strip - Harmonious Light Glass Box */}
+      <div className="container mx-auto px-4 md:px-8 mt-24 relative z-20">
+        <div className="relative">
+            
+            {/* Soft Back Glow for Harmony */}
+            <div className="absolute inset-0 bg-lime-brand/20 blur-[50px] rounded-[3rem] transform translate-y-4 opacity-50 pointer-events-none"></div>
 
-        <div className="container mx-auto px-4 mb-8 relative z-10">
-             <div className="flex justify-center">
-                <p className="text-center text-gray-700 font-bold text-sm tracking-wide bg-white/60 px-6 py-2 rounded-full border border-white/50 backdrop-blur-sm shadow-sm inline-block">
-                    همکاری با معتبرترین شرکت‌های بیمه
-                </p>
-             </div>
-        </div>
-        
-        {/* Marquee Container */}
-        <div className="relative w-full overflow-hidden z-10">
-             {/* Gradient Masks adapted for glass effect */}
-             <div className="absolute top-0 right-0 z-10 w-32 h-full bg-gradient-to-l from-[#f8faf4] via-[#f8faf4]/50 to-transparent pointer-events-none"></div>
-             <div className="absolute top-0 left-0 z-10 w-32 h-full bg-gradient-to-r from-[#f8faf4] via-[#f8faf4]/50 to-transparent pointer-events-none"></div>
-             
-             <div className="flex items-center gap-12 animate-marquee w-max py-2">
-                {marqueePartners.map((partner, index) => (
-                    <div key={`${partner.name}-${index}`} className="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity duration-300 group cursor-default">
-                        <div className="w-12 h-12 rounded-2xl bg-white/80 backdrop-blur-md border border-white p-1.5 shadow-sm flex items-center justify-center group-hover:scale-110 group-hover:border-lime-brand transition-all duration-300">
-                            <img 
-                                src={`https://ui-avatars.com/api/?name=${partner.name.replace('بیمه ', '')}&background=${partner.color}&color=fff&size=64&font-size=0.4`} 
-                                alt={partner.name} 
-                                className="w-full h-full object-cover rounded-lg"
-                            />
-                        </div>
-                        <span className="text-lg font-bold text-gray-800 whitespace-nowrap group-hover:text-dark-brand transition-colors drop-shadow-sm">
-                            {partner.name}
-                        </span>
+            <div className="bg-white/60 backdrop-blur-xl border-2 border-white rounded-[3rem] p-8 md:p-10 shadow-[0_8px_32px_rgba(0,0,0,0.03)] relative overflow-hidden">
+                
+                {/* Section Title */}
+                <div className="relative z-10 mb-8 flex flex-col items-center justify-center">
+                    <p className="text-center text-gray-500 font-bold text-sm md:text-base tracking-wide">
+                        افتخار همکاری با معتبرترین شرکت‌های بیمه کشور
+                    </p>
+                </div>
+                
+                {/* Marquee Container */}
+                <div className="relative w-full overflow-hidden z-10">
+                    {/* Gradient Masks (Light Fade to blend with glass) */}
+                    <div className="absolute top-0 right-0 z-10 w-32 h-full bg-gradient-to-l from-white/80 via-white/40 to-transparent pointer-events-none"></div>
+                    <div className="absolute top-0 left-0 z-10 w-32 h-full bg-gradient-to-r from-white/80 via-white/40 to-transparent pointer-events-none"></div>
+                    
+                    <div 
+                        className="flex items-center gap-12 md:gap-20 animate-marquee w-max py-2"
+                        style={{ animationDuration: '60s' }} // Slow smooth animation
+                    >
+                        {marqueePartners.map((partner, index) => (
+                            <div key={`${partner.name}-${index}`} className="flex flex-col items-center gap-3 opacity-50 hover:opacity-100 grayscale hover:grayscale-0 transition-all duration-500 group cursor-default">
+                                <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-white/50 border border-white shadow-sm flex items-center justify-center p-3 group-hover:scale-110 group-hover:shadow-lg group-hover:bg-white transition-all duration-300">
+                                    <img 
+                                        src={`https://ui-avatars.com/api/?name=${partner.name.replace('بیمه ', '')}&background=${partner.color}&color=fff&size=80&font-size=0.4&bold=true`} 
+                                        alt={partner.name} 
+                                        className="w-full h-full object-cover rounded-xl"
+                                    />
+                                </div>
+                                <span className="text-sm font-bold text-gray-400 group-hover:text-dark-brand transition-colors">
+                                    {partner.name}
+                                </span>
+                            </div>
+                        ))}
                     </div>
-                ))}
-             </div>
+                </div>
+            </div>
         </div>
       </div>
     </section>
