@@ -79,7 +79,7 @@ export const Hero: React.FC = () => {
              />
              {/* Decorative Badge overlay */}
              <div className="absolute top-6 left-6 bg-lime-brand text-dark-brand px-5 py-2.5 rounded-full font-bold text-sm border-2 border-dark-brand shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                کد ثبت: ۱۲۳۴۵ ✅
+                محافظت کامل ❤️
              </div>
           </div>
           
@@ -90,29 +90,36 @@ export const Hero: React.FC = () => {
 
       </div>
       
-      {/* Logos Strip */}
-      <div className="border-t border-b border-gray-200 bg-white py-10 mt-24 overflow-hidden relative">
-        <div className="container mx-auto px-4 mb-8">
-            <p className="text-center text-gray-500 font-bold text-sm tracking-wide">همکاری با معتبرترین شرکت‌های بیمه</p>
+      {/* Logos Strip - Glassy Effect */}
+      <div className="mt-24 py-10 overflow-hidden relative z-20">
+        {/* Glass Container Background */}
+        <div className="absolute inset-0 bg-white/30 backdrop-blur-xl border-y border-white/50 shadow-[0_8px_32px_0_rgba(31,38,135,0.05)]"></div>
+
+        <div className="container mx-auto px-4 mb-8 relative z-10">
+             <div className="flex justify-center">
+                <p className="text-center text-gray-700 font-bold text-sm tracking-wide bg-white/60 px-6 py-2 rounded-full border border-white/50 backdrop-blur-sm shadow-sm inline-block">
+                    همکاری با معتبرترین شرکت‌های بیمه
+                </p>
+             </div>
         </div>
         
         {/* Marquee Container */}
-        <div className="relative w-full overflow-hidden">
-             {/* Gradient Masks */}
-             <div className="absolute top-0 right-0 z-10 w-24 h-full bg-gradient-to-l from-white to-transparent pointer-events-none"></div>
-             <div className="absolute top-0 left-0 z-10 w-24 h-full bg-gradient-to-r from-white to-transparent pointer-events-none"></div>
+        <div className="relative w-full overflow-hidden z-10">
+             {/* Gradient Masks adapted for glass effect */}
+             <div className="absolute top-0 right-0 z-10 w-32 h-full bg-gradient-to-l from-[#f8faf4] via-[#f8faf4]/50 to-transparent pointer-events-none"></div>
+             <div className="absolute top-0 left-0 z-10 w-32 h-full bg-gradient-to-r from-[#f8faf4] via-[#f8faf4]/50 to-transparent pointer-events-none"></div>
              
-             <div className="flex items-center gap-12 animate-marquee w-max">
+             <div className="flex items-center gap-12 animate-marquee w-max py-2">
                 {marqueePartners.map((partner, index) => (
-                    <div key={`${partner.name}-${index}`} className="flex items-center gap-3 opacity-70 hover:opacity-100 transition-opacity duration-300 group cursor-default">
-                        <div className="w-10 h-10 rounded-xl bg-white border border-gray-200 p-1 shadow-sm flex items-center justify-center group-hover:border-dark-brand transition-colors">
+                    <div key={`${partner.name}-${index}`} className="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity duration-300 group cursor-default">
+                        <div className="w-12 h-12 rounded-2xl bg-white/80 backdrop-blur-md border border-white p-1.5 shadow-sm flex items-center justify-center group-hover:scale-110 group-hover:border-lime-brand transition-all duration-300">
                             <img 
                                 src={`https://ui-avatars.com/api/?name=${partner.name.replace('بیمه ', '')}&background=${partner.color}&color=fff&size=64&font-size=0.4`} 
                                 alt={partner.name} 
                                 className="w-full h-full object-cover rounded-lg"
                             />
                         </div>
-                        <span className="text-lg font-bold text-gray-700 whitespace-nowrap group-hover:text-dark-brand transition-colors">
+                        <span className="text-lg font-bold text-gray-800 whitespace-nowrap group-hover:text-dark-brand transition-colors drop-shadow-sm">
                             {partner.name}
                         </span>
                     </div>

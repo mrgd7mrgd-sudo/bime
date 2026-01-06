@@ -1,6 +1,10 @@
 import React from 'react';
 import { Shield, Briefcase, Home, Car, Activity, Heart, ArrowLeft } from 'lucide-react';
 
+interface ServicesProps {
+  onOpenModal: (serviceName: string) => void;
+}
+
 const services = [
   {
     id: 1,
@@ -40,7 +44,7 @@ const services = [
   },
 ];
 
-export const Services: React.FC = () => {
+export const Services: React.FC<ServicesProps> = ({ onOpenModal }) => {
   return (
     <section id="services" className="py-24 bg-white rounded-[3.5rem] mx-2 md:mx-6 border border-gray-100 shadow-sm relative z-10">
       <div className="container mx-auto px-4 md:px-12">
@@ -70,9 +74,12 @@ export const Services: React.FC = () => {
               <p className="text-gray-600 text-base leading-7 mb-8 font-medium">
                 {service.desc}
               </p>
-              <a href="#" className="inline-flex items-center text-sm font-bold text-dark-brand group-hover:translate-x-2 transition-transform bg-white px-4 py-2 rounded-full border border-gray-200 group-hover:border-lime-brand">
+              <button 
+                onClick={() => onOpenModal(service.title)}
+                className="inline-flex items-center text-sm font-bold text-dark-brand group-hover:translate-x-2 transition-transform bg-white px-4 py-2 rounded-full border border-gray-200 group-hover:border-lime-brand"
+              >
                  خرید آنلاین <ArrowLeft size={16} className="mr-2" />
-              </a>
+              </button>
             </div>
           ))}
         </div>

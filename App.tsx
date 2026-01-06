@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Services } from './components/Services';
@@ -8,15 +8,33 @@ import { Testimonials } from './components/Testimonials';
 import { Team } from './components/Team';
 import { Faq } from './components/Faq';
 import { Footer } from './components/Footer';
+import { InsuranceModal } from './components/InsuranceModal';
 
 function App() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedService, setSelectedService] = useState<string | null>(null);
+
+  const openModal = (serviceName?: string) => {
+    setSelectedService(serviceName || null);
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+  };
+
   return (
     <div className="min-h-screen bg-cream-bg font-sans text-right" dir="rtl">
-      <Navbar />
+      <Navbar onOpenModal={() => openModal()} />
+      <InsuranceModal 
+        isOpen={isModalOpen} 
+        onClose={closeModal} 
+        defaultService={selectedService} 
+      />
       <main>
         <Hero />
         <About />
-        <Services />
+        <Services onOpenModal={openModal} />
         <Claims />
         <Testimonials />
         {/* Banner Section */}

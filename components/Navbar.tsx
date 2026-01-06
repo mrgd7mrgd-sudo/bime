@@ -1,9 +1,13 @@
 import React, { useState } from 'react';
-import { Menu, X, ShoppingCart } from 'lucide-react';
+import { Menu, X, User } from 'lucide-react';
 import { Button } from './ui/Button';
 import { Logo } from './ui/Logo';
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  onOpenModal: () => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const navLinks = [
@@ -50,13 +54,16 @@ export const Navbar: React.FC = () => {
         {/* Actions */}
         <div className="hidden md:flex items-center gap-4">
           <div className="hidden xl:flex items-center text-xs font-bold text-gray-500 ml-4 bg-gray-100 px-3 py-1.5 rounded-lg">
-             کد ثبت: ۱۲۳۴۵
+             محافظت کامل ❤️
           </div>
-          <button className="relative p-2.5 text-gray-600 hover:text-dark-brand hover:bg-gray-100 rounded-full transition-all">
-            <ShoppingCart size={22} />
-            <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-lime-brand rounded-full border border-white"></span>
-          </button>
-          <Button className="font-bold">ورود / ثبت‌نام</Button>
+          
+          <Button 
+            onClick={onOpenModal}
+            className="font-extrabold bg-lime-brand text-dark-brand hover:bg-lime-400 border border-dark-brand/5 shadow-sm hover:shadow-md transition-all flex items-center gap-2 px-6"
+          >
+            <User size={20} strokeWidth={2.5} className="mb-0.5" />
+            بیمه نامه‌های من
+          </Button>
         </div>
 
         {/* Mobile Menu Button */}
@@ -81,7 +88,13 @@ export const Navbar: React.FC = () => {
               {link.name}
             </a>
           ))}
-          <Button className="w-full mt-4 font-bold">ورود به حساب کاربری</Button>
+          <Button 
+            onClick={() => { setIsOpen(false); onOpenModal(); }} 
+            className="w-full mt-4 font-extrabold bg-lime-brand text-dark-brand flex items-center justify-center gap-2"
+          >
+             <User size={20} strokeWidth={2.5} />
+             بیمه نامه‌های من
+          </Button>
         </div>
       )}
     </nav>
